@@ -3,22 +3,110 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hello World with Typescript</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>Cinema Manager</title>
   </head>
-  <body class="min-h-screen bg-slate-100 text-slate-900">
-    <main class="mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center gap-6 p-6">
-      <h1 class="text-4xl font-bold tracking-tight">Hello World with Typescript</h1>
+  <body
+    class="min-h-screen bg-[radial-gradient(circle_at_top,_#fff9ec_0%,_#ffe6ca_35%,_#f9c98f_100%)] text-stone-900"
+    style="font-family: 'Barlow', sans-serif"
+  >
+    <main class="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:px-8 sm:py-10">
+      <section class="rounded-3xl border border-amber-200/70 bg-white/85 p-5 shadow-xl backdrop-blur md:p-7">
+        <p class="text-xs font-bold uppercase tracking-[0.28em] text-amber-700">Cine independiente</p>
+        <h1 class="mt-2 text-3xl font-extrabold leading-tight text-stone-900 sm:text-4xl">
+          Sistema de reserva de asientos
+        </h1>
+        <p class="mt-2 max-w-2xl text-sm text-stone-700 sm:text-base">
+          Visualiza disponibilidad en tiempo real, reserva asientos individuales y encuentra el primer par
+          contiguo libre para parejas.
+        </p>
+      </section>
 
-      <section class="w-full max-w-md overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <img
-          src="/rigo-baby.jpg"
-          alt="Hello Rigo"
-          class="h-64 w-full bg-slate-50 object-contain p-2"
-        />
-        <div class="p-5">
-          <h2 class="text-xl font-semibold text-slate-900">Hello Rigo</h2>
-          <p id="app" class="mt-2 text-sm text-slate-600"></p>
-        </div>
+      <section class="grid gap-4 lg:grid-cols-[1.1fr_1fr]">
+        <article class="rounded-3xl border border-stone-200 bg-white p-4 shadow-lg sm:p-6">
+          <div class="mb-4 flex items-center justify-between gap-3">
+            <h2 class="text-lg font-bold text-stone-900 sm:text-xl">Mapa de sala (8 x 10)</h2>
+            <div class="flex items-center gap-3 text-xs font-semibold text-stone-600 sm:text-sm">
+              <span class="inline-flex items-center gap-2">
+                <span class="h-3 w-3 rounded-full bg-emerald-500"></span> Libre (L)
+              </span>
+              <span class="inline-flex items-center gap-2">
+                <span class="h-3 w-3 rounded-full bg-rose-500"></span> Ocupado (X)
+              </span>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border border-stone-200 bg-stone-50 p-3 sm:p-4">
+            <div id="seat-grid" class="min-w-[38rem]"></div>
+          </div>
+        </article>
+
+        <aside class="flex flex-col gap-4">
+          <article class="rounded-3xl border border-stone-200 bg-white p-4 shadow-lg sm:p-6">
+            <h2 class="text-lg font-bold text-stone-900">Resumen de ocupacion</h2>
+            <div class="mt-4 grid grid-cols-2 gap-3">
+              <div class="rounded-2xl bg-rose-50 p-4">
+                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-rose-600">Ocupados</p>
+                <p id="ocupados-count" class="mt-2 text-3xl font-extrabold text-rose-700">0</p>
+              </div>
+              <div class="rounded-2xl bg-emerald-50 p-4">
+                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-600">Disponibles</p>
+                <p id="disponibles-count" class="mt-2 text-3xl font-extrabold text-emerald-700">0</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="rounded-3xl border border-stone-200 bg-white p-4 shadow-lg sm:p-6">
+            <h2 class="text-lg font-bold text-stone-900">Acciones rapidas</h2>
+            <form id="form-reserva" class="mt-4 grid grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1 text-sm font-semibold text-stone-700">
+                Fila
+                <input
+                  id="input-fila"
+                  type="number"
+                  min="1"
+                  max="8"
+                  required
+                  class="rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm outline-none ring-amber-200 transition focus:ring"
+                />
+              </label>
+              <label class="flex flex-col gap-1 text-sm font-semibold text-stone-700">
+                Columna
+                <input
+                  id="input-columna"
+                  type="number"
+                  min="1"
+                  max="10"
+                  required
+                  class="rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm outline-none ring-amber-200 transition focus:ring"
+                />
+              </label>
+              <button
+                type="submit"
+                class="col-span-2 rounded-xl bg-stone-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-stone-700"
+              >
+                Reservar asiento
+              </button>
+            </form>
+
+            <button
+              id="btn-pareja"
+              type="button"
+              class="mt-3 w-full rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-bold text-stone-900 transition hover:bg-amber-400"
+            >
+              Buscar primer par contiguo
+            </button>
+
+            <p id="mensaje" class="mt-4 rounded-xl bg-stone-100 px-3 py-2 text-sm font-semibold text-stone-700">
+              Selecciona un asiento para comenzar.
+            </p>
+          </article>
+        </aside>
       </section>
     </main>
     <script type="module" src="/src/main.ts"></script>
